@@ -2,6 +2,35 @@
 
 A fan-made recreation of the Nintendo Switch HOME Menu that runs in the browser — lock screen, HOME Menu, game library, settings, News, eShop and all — built with React.
 
+**▶ Try it live: [kagyu-switch-ui.netlify.app](https://kagyu-switch-ui.netlify.app/)**
+
+![The HOME Menu, with Kirby and the Forgotten Land selected](docs/screenshots/home-menu.webp)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/lock-screen.webp" alt="Lock screen with the clock and the unlock prompt" /></td>
+    <td><img src="docs/screenshots/game-details.webp" alt="Game details popup for Kirby and the Forgotten Land" /></td>
+  </tr>
+  <tr>
+    <td align="center">Lock screen</td>
+    <td align="center">Game details</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/game-library.webp" alt="Game Library grid with Groups and Sort/Filter buttons" /></td>
+    <td><img src="docs/screenshots/eshop.webp" alt="Nintendo eShop with a featured banner" /></td>
+  </tr>
+  <tr>
+    <td align="center">Game Library</td>
+    <td align="center">Nintendo eShop</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/system-settings.webp" alt="System Settings showing the Basic White and Basic Black themes" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">System Settings</td>
+  </tr>
+</table>
+
 I started this in 2022 while learning front-end development and getting into UI design, and later came back to polish it into a finished piece: responsive layouts, keyboard and controller support, console-style sounds and animations, and a much leaner codebase.
 
 ## Features
