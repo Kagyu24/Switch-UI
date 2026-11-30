@@ -22,43 +22,22 @@ import Staxel from "../img/CoverArt/Library/Staxel.webp";
 import Mario3D from "../img/CoverArt/Library/SuperMario3DAllStars.webp";
 import Xenoblade from "../img/CoverArt/Library/Xenoblade.avif";
 
-// Screenshots for the detail popups
-import Metroid0 from "../img/Metroid/CoverArt.avif";
-import Metroid1 from "../img/Metroid/Metroid1.webp";
-import Metroid2 from "../img/Metroid/Metroid2.webp";
-import Metroid3 from "../img/Metroid/Metroid3.webp";
-import Metroid4 from "../img/Metroid/Metroid4.webp";
-import Metroid5 from "../img/Metroid/Metroid5.webp";
-import Pokemon0 from "../img/Pokemon/CoverArt.avif";
-import Pokemon1 from "../img/Pokemon/Pokemon1.webp";
-import Pokemon2 from "../img/Pokemon/Pokemon2.webp";
-import Pokemon3 from "../img/Pokemon/Pokemon3.webp";
-import Pokemon4 from "../img/Pokemon/Pokemon4.webp";
-import Pokemon5 from "../img/Pokemon/Pokemon5.webp";
-import Kirby0 from "../img/Kirby/CoverArt.webp";
-import Kirby1 from "../img/Kirby/Kirby1.webp";
-import Kirby2 from "../img/Kirby/Kirby2.webp";
-import Kirby3 from "../img/Kirby/Kirby3.webp";
-import Kirby4 from "../img/Kirby/Kirby4.webp";
-import Kirby5 from "../img/Kirby/Kirby5.webp";
-import Smash0 from "../img/Smash/CoverArt.avif";
-import Smash1 from "../img/Smash/Smash1.webp";
-import Smash2 from "../img/Smash/Smash2.avif";
-import Smash3 from "../img/Smash/Smash3.avif";
-import Smash4 from "../img/Smash/Smash4.avif";
-import Smash5 from "../img/Smash/Smash5.avif";
-import MP0 from "../img/MarioParty/CoverArt.avif";
-import MP1 from "../img/MarioParty/MP1.avif";
-import MP2 from "../img/MarioParty/MP2.avif";
-import MP3 from "../img/MarioParty/MP3.avif";
-import MP4 from "../img/MarioParty/MP4.avif";
-import MP5 from "../img/MarioParty/MP5.avif";
+// Screenshots for the detail popups: every image in a game's folder, cover
+// art first, then 1, 2, 3...
+const shots = import.meta.glob("../img/{Metroid,Pokemon,Kirby,Smash,MarioParty}/*", {
+  eager: true,
+  import: "default",
+});
+const screenshotsFrom = (folder) =>
+  Object.keys(shots)
+    .filter((path) => path.includes(`/${folder}/`))
+    .sort((a, b) =>
+      a.includes("CoverArt") ? -1 : b.includes("CoverArt") ? 1 : a.localeCompare(b, "en", { numeric: true })
+    )
+    .map((path) => shots[path]);
 
-// Age rating badges
-import { ReactComponent as Everyone } from "../img/Ratings/Everyone.svg";
-import { ReactComponent as Everyone10 } from "../img/Ratings/Everyone10+.svg";
-import { ReactComponent as Teen } from "../img/Ratings/Teen.svg";
-
+// Facts below come from each game's Nintendo eShop page, ESRB listing, or
+// Wikipedia (see the README for sources).
 export const games = [
   {
     id: "metroid-dread",
@@ -66,8 +45,9 @@ export const games = [
     cover: MetroidCover,
     featured: true,
     details: {
-      screenshots: [Metroid0, Metroid1, Metroid2, Metroid3, Metroid4, Metroid5],
-      rating: { badge: Teen, label: "Animated Blood, Fantasy Violence" },
+      screenshots: screenshotsFrom("Metroid"),
+      publisher: "Nintendo",
+      rating: { esrb: "T", descriptors: "Animated Blood, Fantasy Violence" },
       releaseDate: "October 8, 2021",
       players: "Single Player",
       fileSize: "4.3 GB",
@@ -105,8 +85,9 @@ export const games = [
     cover: PokemonCover,
     featured: true,
     details: {
-      screenshots: [Pokemon0, Pokemon1, Pokemon2, Pokemon3, Pokemon4, Pokemon5],
-      rating: { badge: Everyone, label: "Mild Fantasy Violence" },
+      screenshots: screenshotsFrom("Pokemon"),
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Mild Fantasy Violence" },
       releaseDate: "January 28, 2022",
       players: "Single Player or Online",
       fileSize: "6.1 GB",
@@ -135,8 +116,9 @@ export const games = [
     cover: KirbyCover,
     featured: true,
     details: {
-      screenshots: [Kirby0, Kirby1, Kirby2, Kirby3, Kirby4, Kirby5],
-      rating: { badge: Everyone10, label: "Cartoon Violence" },
+      screenshots: screenshotsFrom("Kirby"),
+      publisher: "Nintendo",
+      rating: { esrb: "E10+", descriptors: "Cartoon Violence" },
       releaseDate: "March 25, 2022",
       players: "Single Player, Local Co-op",
       fileSize: "5.8 GB",
@@ -169,11 +151,9 @@ export const games = [
     cover: SmashCover,
     featured: true,
     details: {
-      screenshots: [Smash0, Smash1, Smash2, Smash3, Smash4, Smash5],
-      rating: {
-        badge: Everyone10,
-        label: "Cartoon Violence, Suggestive Themes, Comic Mischief",
-      },
+      screenshots: screenshotsFrom("Smash"),
+      publisher: "Nintendo",
+      rating: { esrb: "E10+", descriptors: "Cartoon Violence, Suggestive Themes, Comic Mischief" },
       releaseDate: "December 7, 2018",
       players: "Single Player, Local Co-op, Online",
       fileSize: "17.3 GB",
@@ -193,8 +173,9 @@ export const games = [
     cover: MarioPartyCover,
     featured: true,
     details: {
-      screenshots: [MP0, MP1, MP2, MP3, MP4, MP5],
-      rating: { badge: Everyone, label: "Mild Cartoon Violence" },
+      screenshots: screenshotsFrom("MarioParty"),
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Mild Cartoon Violence" },
       releaseDate: "October 29, 2021",
       players: "Single Player, Local Co-op, Online",
       fileSize: "2.9 GB",
@@ -220,21 +201,298 @@ export const games = [
       ],
     },
   },
-  // Library-only games. Add a `details` object (like the ones above) to give
-  // any of these a full popup with screenshots and a description.
-  { id: "bayonetta", title: "Bayonetta", cover: Bayonetta },
-  { id: "botw", title: "The Legend of Zelda: Breath of the Wild", cover: BotW },
-  { id: "cozy-grove", title: "Cozy Grove", cover: CozyGrove },
-  { id: "fire-emblem-3h", title: "Fire Emblem: Three Houses", cover: FireEmblem },
-  { id: "hyrule-warriors-aoc", title: "Hyrule Warriors: Age of Calamity", cover: HyruleWarriors },
-  { id: "kirby-dream-buffet", title: "Kirby's Dream Buffet", cover: KirbyBuffet },
-  { id: "mario-golf", title: "Mario Golf: Super Rush", cover: MarioGolf },
-  { id: "mario-kart-8", title: "Mario Kart 8 Deluxe", cover: MarioKart },
-  { id: "mh-rise", title: "Monster Hunter Rise", cover: MonsterHunter },
-  { id: "stardew", title: "Stardew Valley", cover: Stardew },
-  { id: "staxel", title: "Staxel", cover: Staxel },
-  { id: "mario-3d-all-stars", title: "Super Mario 3D All-Stars", cover: Mario3D },
-  { id: "xenoblade-3", title: "Xenoblade Chronicles 3", cover: Xenoblade },
+  {
+    id: "bayonetta",
+    title: "Bayonetta",
+    cover: Bayonetta,
+    details: {
+      releaseDate: "February 16, 2018",
+      players: "Single Player",
+      fileSize: "8.8 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "M", descriptors: "Blood and Gore, Intense Violence, Partial Nudity, Strong Language, Suggestive Themes" },
+      sections: [
+        {
+          paragraphs: [
+            "PlatinumGames' stylish action classic, originally released in 2009 and directed by Hideki Kamiya, arrives on Nintendo Switch.",
+            "Play as Bayonetta, a witch who fights with guns in her hands and heels and summons demons with her own hair. Dodge an attack at the last possible moment to trigger Witch Time, which slows everything down for a counterattack.",
+            "Every encounter is graded, so there's always a higher rank to chase.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "botw",
+    title: "The Legend of Zelda: Breath of the Wild",
+    cover: BotW,
+    details: {
+      releaseDate: "March 3, 2017",
+      players: "Single Player",
+      fileSize: "14.4 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "E10+", descriptors: "Fantasy Violence, Mild Suggestive Themes, Use of Alcohol" },
+      sections: [
+        {
+          paragraphs: [
+            "Link wakes from a hundred-year sleep with no memory and sets out across a vast, open Hyrule to defeat Calamity Ganon.",
+            "Climb almost any surface, glide with the paraglider, and use the Sheikah Slate's runes to solve puzzles in more than 100 Shrines of Trials.",
+            "Weapons break with use, and cooking meals and elixirs keeps you alive. It was a launch title for Nintendo Switch.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "cozy-grove",
+    title: "Cozy Grove",
+    cover: CozyGrove,
+    details: {
+      releaseDate: "April 8, 2021",
+      players: "Single Player",
+      fileSize: "1.3 GB",
+      publisher: "The Quantum Astrophysicists Guild",
+      rating: { esrb: "E10+", descriptors: "Comic Mischief, Use of Alcohol" },
+      sections: [
+        {
+          paragraphs: [
+            "Camp on a haunted, ever-changing island as a Spirit Scout and help its ghostly bear residents move on.",
+            "New quests unlock in real time each day, so the story unfolds a little at a time over weeks of play.",
+            "Fish, craft, and decorate, bringing color back to the island as you go.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "fire-emblem-3h",
+    title: "Fire Emblem: Three Houses",
+    cover: FireEmblem,
+    details: {
+      releaseDate: "July 26, 2019",
+      players: "Single Player, Online",
+      fileSize: "11.6 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "T", descriptors: "Blood, Suggestive Themes, Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Become a professor at the Officers Academy on the continent of Fódlan and choose one of three houses to lead.",
+            "Your choice of house shapes the story you see, and the students you teach become the units you command.",
+            "Turn-based tactical battles alternate with life at the monastery: teaching, building bonds, and preparing for war.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "hyrule-warriors-aoc",
+    title: "Hyrule Warriors: Age of Calamity",
+    cover: HyruleWarriors,
+    details: {
+      releaseDate: "November 20, 2020",
+      players: "1–2 Players (same system)",
+      fileSize: "11.1 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "T", descriptors: "Fantasy Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Set 100 years before Breath of the Wild, this action game tells the story of the Great Calamity.",
+            "Fight huge armies as Link, Zelda, the four Champions, and a young Impa, each with their own moves.",
+            "Players with Breath of the Wild save data on their system get a bonus item.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "kirby-dream-buffet",
+    title: "Kirby's Dream Buffet",
+    cover: KirbyBuffet,
+    details: {
+      releaseDate: "August 17, 2022",
+      players: "1–2 Players (same system), Local Wireless 2–4, Online 1–4",
+      fileSize: "1.2 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Mild Cartoon Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "A party game where up to four Kirbys roll through dessert-themed courses, gobbling strawberries to grow bigger.",
+            "Modes include the Gourmet Grand Prix, races, minigames, and a Battle Royale.",
+            "Food power-ups replace Kirby's usual Copy Abilities. Available digitally.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "mario-golf",
+    title: "Mario Golf: Super Rush",
+    cover: MarioGolf,
+    details: {
+      releaseDate: "June 25, 2021",
+      players: "1–4 Players (same system), Local Wireless 2–4, Online 2–4",
+      fileSize: "4.2 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Mild Cartoon Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Tee off with Mario and friends using button controls or motion controls.",
+            "Play Standard Golf, race between shots in Speed Golf, or try Battle Golf, then take your Mii through the Golf Adventure story mode.",
+            "Free updates added more characters, courses, and modes.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "mario-kart-8",
+    title: "Mario Kart 8 Deluxe",
+    cover: MarioKart,
+    details: {
+      releaseDate: "April 28, 2017",
+      players: "1–4 Players (same system), Local Wireless 2–8, Online 2–12",
+      fileSize: "11.3 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Comic Mischief" },
+      sections: [
+        {
+          paragraphs: [
+            "The definitive version of Mario Kart 8, with anti-gravity tracks that let you race on walls and ceilings.",
+            "Carry two items at once, and battle in a revamped Battle Mode with dedicated arenas.",
+            "The Inklings from Splatoon join the roster, and you can race at home, on the go, or with friends.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "mh-rise",
+    title: "Monster Hunter Rise",
+    cover: MonsterHunter,
+    details: {
+      releaseDate: "March 26, 2021",
+      players: "Single Player, Local Wireless 1–4, Online 1–4",
+      fileSize: "19.8 GB",
+      publisher: "Capcom",
+      rating: { esrb: "T", descriptors: "Alcohol Reference, Blood, Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Defend Kamura Village by hunting huge monsters in Capcom's action RPG.",
+            "Wirebugs let you grapple up cliffs, swing through the air, and even ride monsters.",
+            "Your Palamute companion carries you across the map, and the Sunbreak expansion adds a whole new story.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "stardew",
+    title: "Stardew Valley",
+    cover: Stardew,
+    details: {
+      releaseDate: "October 5, 2017",
+      players: "Single Player, Online 1–4",
+      fileSize: "1.5 GB",
+      publisher: "ConcernedApe",
+      rating: { esrb: "E10+", descriptors: "Fantasy Violence, Mild Blood, Mild Language, Simulated Gambling, Use of Alcohol, Use of Tobacco" },
+      sections: [
+        {
+          paragraphs: [
+            "Inherit your grandfather's overgrown farm and start a new life in Pelican Town.",
+            "Grow crops, raise animals, fish, explore the mines, and get to know the townspeople. You can even marry one.",
+            "Up to four players can run a farm together online.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "staxel",
+    title: "Staxel",
+    cover: Staxel,
+    details: {
+      releaseDate: "September 23, 2021",
+      players: "Single Player, Local Wireless 1–4, Online 1–4",
+      fileSize: "643 MB",
+      publisher: "Plukit",
+      rating: { esrb: "E", descriptors: "No content descriptors" },
+      sections: [
+        {
+          paragraphs: [
+            "A block-built farming and life game set in a village you help grow.",
+            "Farm crops, raise animals, take on villagers' requests, and join festivals through the seasons.",
+            "Build anything with the block editor, or switch to Creative Mode for unlimited resources. Up to four players can play together.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "mario-3d-all-stars",
+    title: "Super Mario 3D All-Stars",
+    cover: Mario3D,
+    details: {
+      releaseDate: "September 18, 2020",
+      players: "1–2 Players",
+      fileSize: "4.9 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "E", descriptors: "Mild Cartoon Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Super Mario 64, Super Mario Sunshine, and Super Mario Galaxy in one collection, released for the series' 35th anniversary.",
+            "Includes a music player with the soundtracks of all three games.",
+            "It was a limited-time release: Nintendo stopped selling it on March 31, 2021.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "xenoblade-3",
+    title: "Xenoblade Chronicles 3",
+    cover: Xenoblade,
+    details: {
+      releaseDate: "July 29, 2022",
+      players: "Single Player",
+      fileSize: "14.4 GB",
+      publisher: "Nintendo",
+      rating: { esrb: "T", descriptors: "Language, Mild Blood, Suggestive Themes, Violence" },
+      sections: [
+        {
+          paragraphs: [
+            "Explore the war-torn world of Aionios in the third main Xenoblade Chronicles adventure.",
+            "Battle in real time with a party of six, switching between characters and their Arts on the fly.",
+            "Pairs of characters can Interlink to fuse into powerful Ouroboros forms. The Expansion Pass adds a new story, Future Redeemed.",
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export const featuredGames = games.filter((game) => game.featured);
+
+// Groups for the Game Library's "Groups" (L) menu. A game can be in several.
+// "All Software" and "Favorites" are added automatically; favorites are the
+// games you heart in their popup.
+export const libraryGroups = [
+  {
+    id: "mario",
+    name: "Mario",
+    games: ["mario-party-superstars", "mario-golf", "mario-kart-8", "mario-3d-all-stars"],
+  },
+  { id: "zelda", name: "The Legend of Zelda", games: ["botw", "hyrule-warriors-aoc"] },
+  { id: "kirby", name: "Kirby", games: ["kirby-forgotten-land", "kirby-dream-buffet"] },
+  { id: "relaxing", name: "Relaxing", games: ["cozy-grove", "stardew", "staxel"] },
+  {
+    id: "action",
+    name: "Action & Adventure",
+    games: ["metroid-dread", "bayonetta", "mh-rise", "xenoblade-3", "botw", "hyrule-warriors-aoc"],
+  },
+];

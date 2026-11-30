@@ -1,0 +1,129 @@
+/* The teal-to-purple backdrop. It's see-through, and html and body each paint
+   it, so the page shows two layers of it stacked on --app-base. The base is
+   set explicitly so every browser shows the same deep colors (otherwise some
+   use white and some dark gray). The boot screen copies the same stack. */
+:root {
+  --app-base: #1f1f1f;
+  --app-background: linear-gradient(
+      240deg,
+      rgba(125, 211, 235, 0.2) 0%,
+      rgba(113, 157, 219, 0) 50%,
+      rgb(8, 193, 190) 150%
+    ),
+    linear-gradient(130deg, rgba(91, 136, 221, 0.2) 0%, rgba(108, 142, 197, 0.6) 50%, rgb(100, 72, 183) 90%);
+}
+
+/* Theme colors for menus and panels. "Basic Black" and "Basic White" match the
+   two console themes and are switched in System Settings > Themes. */
+:root,
+:root[data-theme="black"] {
+  --panel: #2d2d2d;
+  --panel-2: #232323;
+  --panel-header: rgba(24, 24, 24, 0.96);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --line: rgba(255, 255, 255, 0.14);
+  --row-hover: rgba(255, 255, 255, 0.05);
+  --accent: #00c3e3;
+  --toggle-off: #5c5c5c;
+  --glow-a: #078fde;
+  --glow-b: #8bdefc;
+  --scrollbar: rgba(255, 255, 255, 0.22);
+  --scrollbar-hover: rgba(255, 255, 255, 0.4);
+}
+
+:root[data-theme="white"] {
+  --panel: #ebebeb;
+  --panel-2: #dedede;
+  --panel-header: rgba(246, 246, 246, 0.97);
+  --text: #2d2d2d;
+  --muted: rgba(0, 0, 0, 0.55);
+  --line: rgba(0, 0, 0, 0.12);
+  --row-hover: rgba(0, 0, 0, 0.04);
+  --accent: #0a9bd6;
+  --toggle-off: #b9b9b9;
+  --glow-a: #078fde;
+  --glow-b: #5ccdf7;
+  --scrollbar: rgba(0, 0, 0, 0.18);
+  --scrollbar-hover: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--app-base);
+}
+
+html,
+body {
+  background-image: var(--app-background);
+  width: 100%;
+  height: 100%;
+  font-family: "Mulish", sans-serif;
+  color: white;
+
+  /* Like a console: text isn't selectable (forms turn it back on). */
+  -webkit-user-select: none;
+  user-select: none;
+  overflow-x: hidden;
+  overflow-x: clip; /* hidden still allows script/focus scrolling; clip does not */
+  min-height: 100%;
+  background-attachment: fixed;
+}
+
+/* Each page fills the screen; the floating background circles are clipped to it. */
+.body {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Visible focus ring for keyboard users. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8bdefc;
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Page transitions briefly zoom a screen past the window edges; clip that so
+   no scrollbar flashes during the animation. */
+#root {
+  overflow: clip;
+}
+
+/* Scrollbars: only where content really needs to scroll, and then thin,
+   rounded and see-through so they don't draw attention. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--scrollbar);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

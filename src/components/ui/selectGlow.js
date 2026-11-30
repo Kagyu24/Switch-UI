@@ -17,3 +17,23 @@ export const selectGlow = css`
     outline: none;
   }
 `;
+
+// Tiles (game icons, menu bubbles, thumbnails) grow a little when selected,
+// overshooting slightly before settling, like the HOME Menu cursor.
+// Uses the separate CSS `scale` property so it doesn't fight other animations.
+export const tilePop = css`
+  transition: scale 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover,
+  &:focus-visible {
+    scale: 1.06;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-visible {
+      scale: 1;
+    }
+  }
+`;

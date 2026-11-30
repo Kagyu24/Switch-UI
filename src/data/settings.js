@@ -164,6 +164,12 @@ export const settingsSections = [
         description: "The console battery will be displayed on the HOME Menu as a percentage.",
       },
       {
+        type: "toggle",
+        label: "Sound Effects",
+        systemKey: "soundEffects",
+        description: "Play sounds when you move between and select items. Adjust the volume in Quick Settings.",
+      },
+      {
         type: "choice",
         label: "Console Sound",
         options: ["Stereo", "Mono", "Surround"],

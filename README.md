@@ -1,70 +1,103 @@
-# Getting Started with Create React App
+# Switch UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fan-made recreation of the Nintendo Switch HOME Menu that runs in the browser — lock screen, HOME Menu, game library, settings, News, eShop and all — built with React.
 
-## Available Scripts
+I started this in 2022 while learning front-end development and getting into UI design, and later came back to polish it into a finished piece: responsive layouts, keyboard and controller support, console-style sounds and animations, and a much leaner codebase.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Boot and lock screens** — the logo snaps together on start-up, then press A three times to unlock, just like the console.
+- **HOME Menu** — featured games, the round shortcut bar, a live clock and battery/Wi-Fi status.
+- **Game Library** — all 18 games, with **Groups** (L) and **Sort/Filter** (R) menus, search, and Favorites.
+- **Game details** — screenshots, age rating, release date, players, file size, publisher and a description for every game.
+- **System Settings** — eight sections. Settings actually do things: **Themes** switches the whole UI between Basic White and Basic Black, **Screen Lock** changes the lock screen, **Console Battery (%)** changes the status bar, and **Sound Effects** turns the UI sounds on or off.
+- **Quick Settings** — brightness (it really dims the screen), Auto-Brightness, volume, Airplane Mode, and Sleep Mode.
+- **News** and **Nintendo eShop** — browsable, searchable, and linked to each other and to the game details.
+- **Album** — screenshot grid with a full-screen viewer.
+- **Profile** — about me, play activity, links, and a working contact form.
+- **Controllers** — a status screen with a "Find Controllers" rumble.
+- **Feel** — bouncy select and press animations, zooming page transitions, and UI sounds synthesized live in the browser (no audio files).
+- **Works everywhere** — phone to desktop, mouse, touch, keyboard, or a game controller. Respects your system's reduced-motion setting.
+- **Error handling** — a console-style 404 screen and a crash screen instead of a blank page.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Controls
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Action | Keyboard | Controller |
+| --- | --- | --- |
+| Move the selection | Arrow keys | D-pad or left stick |
+| A (OK / select) | Enter or Space | A |
+| B (back / close) | Escape or Backspace | B |
+| Groups / Sort & Filter (Game Library) | L / R | L / R |
+| Game options (HOME Menu) | + | + |
+| Go to the HOME Menu | H | HOME |
 
-### `npm test`
+Controllers work through the browser's Gamepad API: Nintendo controllers use Nintendo's button layout, and other controllers (like Xbox ones) use theirs. Press any button on the controller once so the browser notices it.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Built with
 
-### `npm run build`
+- [React 18](https://react.dev/) and [React Router](https://reactrouter.com/)
+- [Vite](https://vitejs.dev/) for development and builds
+- [styled-components](https://styled-components.com/) for styling
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- [Font Awesome](https://fontawesome.com/) icons
+- [EmailJS](https://www.emailjs.com/) for the contact form
+- The Web Audio API for sounds and the Gamepad API for controllers
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Run it locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+You'll need [Node.js](https://nodejs.org/) 18 or newer.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm run dev
+```
 
-### `npm run eject`
+Then open http://localhost:3000.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server with live reloading |
+| `npm run build` | Builds the site for production into `build/` |
+| `npm run preview` | Serves the production build locally to check it |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+src/
+  main.jsx, App.jsx       App entry point and top-level layout
+  styles.css              Global styles, theme colors, scrollbars
+  Pages/                  One file per screen (lock screen, HOME Menu, News, eShop, errors…)
+  components/             Pieces of those screens, grouped by screen
+    ui/                   Shared building blocks (window frame, status bar, toggles, popups…)
+  context/SystemContext   Console settings shared by the whole app (theme, brightness…)
+  input/                  Keyboard and controller navigation
+  sound/                  The synthesized UI sounds and when they play
+  data/                   All the content: games, news, settings, profile, album
+  img/                    Cover art and screenshots
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Changing the content
 
-## Learn More
+Everything you see comes from the files in `src/data/`, so content changes never need layout code:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Add a game:** add an entry to `src/data/games.js` with a cover image. Mark it `featured: true` to put it on the HOME Menu, and add its id to a group in `libraryGroups` to sort it.
+- **News:** edit `src/data/news.js`.
+- **Profile, links and play activity:** edit `src/data/profile.js`.
+- **Album:** drop `screenshotN.webp` files in `src/img/Screenshots/` and name the game in `src/data/album.js`.
+- **Settings screens:** edit `src/data/settings.js`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deploying
 
-### Code Splitting
+The site is set up for [Netlify](https://www.netlify.com/): build command `npm run build`, publish directory `build`. `public/_redirects` sends every address to the app so links like `/settings` work when opened directly, and `.nvmrc` picks the Node version.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Sources
 
-### Analyzing the Bundle Size
+Game details (release dates, player counts, file sizes, publishers and ESRB ratings) come from each game's [Nintendo eShop page](https://www.nintendo.com/us/store/), the [ESRB](https://www.esrb.org/) rating listings, and Wikipedia for titles no longer sold. Game descriptions are paraphrased from those pages.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Disclaimer
 
-### Making a Progressive Web App
+This is an unofficial fan project made for learning and as a portfolio piece. It isn't affiliated with, endorsed by, or connected to Nintendo. Nintendo Switch, the Nintendo Switch logo, and all game names, cover art and screenshots are trademarks and property of their respective owners. The UI sounds are original and generated in code.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made by Justin Lemos ([Kagyu24](https://github.com/Kagyu24)) · [justinlemos.com](https://www.justinlemos.com/)

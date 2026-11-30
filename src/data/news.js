@@ -1,6 +1,6 @@
-// Sample News articles. Swap these for your own write-ups — the News page
-// builds itself from this list. `category` controls which menu tab it shows
-// under, and `featured` puts it in the big banner at the top.
+// News articles about games in the library, based on each game's official
+// Nintendo page. The News page builds itself from this list: `category` is
+// the menu tab it shows under, and `featured` puts it in the top banner.
 
 import Kirby1 from "../img/Kirby/Kirby1.webp";
 import Kirby3 from "../img/Kirby/Kirby3.webp";
@@ -19,7 +19,6 @@ export const newsArticles = [
     category: "Spotlight",
     featured: true,
     channel: "Kagyu's Picks",
-    date: "Spotlight",
     title: "Kirby and the Forgotten Land turns everyday objects into power-ups",
     image: Kirby1,
     gameId: "kirby-forgotten-land",
@@ -33,7 +32,6 @@ export const newsArticles = [
     id: "metroid-emmi",
     category: "Tips",
     channel: "Kagyu's Picks",
-    date: "Tips",
     title: "Metroid Dread: how to survive the E.M.M.I. zones",
     image: Metroid2,
     gameId: "metroid-dread",
@@ -47,7 +45,6 @@ export const newsArticles = [
     id: "arceus-hisui",
     category: "Spotlight",
     channel: "Kagyu's Picks",
-    date: "Spotlight",
     title: "Exploring Hisui, the Sinnoh region of long ago",
     image: Pokemon1,
     gameId: "pokemon-legends-arceus",
@@ -61,7 +58,6 @@ export const newsArticles = [
     id: "smash-stage-morph",
     category: "Multiplayer",
     channel: "Kagyu's Picks",
-    date: "Multiplayer",
     title: "Can't pick a stage in Smash Ultimate? Let Stage Morph decide",
     image: Smash2,
     gameId: "smash-ultimate",
@@ -75,7 +71,6 @@ export const newsArticles = [
     id: "mario-party-boards",
     category: "Multiplayer",
     channel: "Kagyu's Picks",
-    date: "Multiplayer",
     title: "Mario Party Superstars brings back five classic Nintendo 64 boards",
     image: MP2,
     gameId: "mario-party-superstars",
@@ -89,7 +84,6 @@ export const newsArticles = [
     id: "kirby-tips",
     category: "Tips",
     channel: "Kagyu's Picks",
-    date: "Tips",
     title: "Kirby tips: upgrade your copy abilities at Waddle Dee Town",
     image: Kirby3,
     gameId: "kirby-forgotten-land",
@@ -103,7 +97,6 @@ export const newsArticles = [
     id: "metroid-modes",
     category: "Tips",
     channel: "Kagyu's Picks",
-    date: "Tips",
     title: "New to Metroid? Start with Rookie Mode",
     image: Metroid4,
     gameId: "metroid-dread",
@@ -116,7 +109,6 @@ export const newsArticles = [
     id: "arceus-tips",
     category: "Tips",
     channel: "Kagyu's Picks",
-    date: "Tips",
     title: "Catching tips for Pokémon Legends: Arceus",
     image: Pokemon3,
     gameId: "pokemon-legends-arceus",
