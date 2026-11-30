@@ -1,369 +1,366 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { SystemInfoMenu } from "../../components/SystemSettings/SettingsSystemInfo";
-import { Themes } from "./SettingsPages/Themes";
-import { Amiibo } from "./SettingsPages/amiibo";
-import { Bluetooth } from "./SettingsPages/Bluetooth";
-import { Notifications } from "./SettingsPages/Notifications";
-import { TVSettings } from "./SettingsPages/TVSettings";
-import { SleepMode } from "./SettingsPages/SleepMode";
-import { ScreenLock } from "./SettingsPages/ScreenLock";
-import { System } from "./SettingsPages/System";
+import { motion, AnimatePresence } from "framer-motion";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGear, faCircleCheck, faDiamond } from "@fortawesome/free-solid-svg-icons";
+import { settingsSections } from "../../data/settings";
+import { useSystem } from "../../context/SystemContext";
+import { ConsoleWindow, NavItem } from "../ui/ConsoleWindow";
+import { Toggle } from "../ui/Toggle";
+import { useToast } from "../ui/Toast";
 
 export const SettingsBox = () => {
-  const [openThemes, setOpenThemes] = useState(false);
-  const [openAmiibo, setOpenAmiibo] = useState(false);
-  const [openBluetooth, setOpenBluetooth] = useState(false);
-  const [openNotifs, setOpenNotifs] = useState(false);
-  const [openTV, setOpenTV] = useState(false);
-  const [openSleep, setOpenSleep] = useState(false);
-  const [openLock, setOpenLock] = useState(false);
-  const [openSystem, setOpenSystem] = useState(false);
+  const [activeId, setActiveId] = useState(settingsSections[0].id);
+  const [localValues, setLocalValues] = useState({});
+  const [toast, showToast] = useToast();
+  const system = useSystem();
+  const section = settingsSections.find((s) => s.id === activeId);
+
+  // Rows linked to console state read/write the shared system settings;
+  // the rest just remember their value while you're on the page.
+  const getValue = (row) => {
+    if (row.systemKey) return system[row.systemKey];
+    const key = `${activeId}:${row.label}`;
+    if (key in localValues) return localValues[key];
+    return row.type === "choice" ? row.options[0] : row.default;
+  };
+  const setValue = (row, value) => {
+    if (row.systemKey) return system.update(row.systemKey, value);
+    setLocalValues((prev) => ({ ...prev, [`${activeId}:${row.label}`]: value }));
+  };
 
   return (
-    <div>
-      <div className="container">
-        <div>
-          <div className="circle"></div>
-          <div className="circle2"></div>
-          <div className="circle3"></div>
-          <div className="circle4"></div>
-          <div className="circle5"></div>
-          <div className="circle6"></div>
-          <div className="circle7"></div>
-          <div className="circle8"></div>
-          <div className="circle9"></div>
-        </div>
-      </div>
-      <Showcase>
-        <SettingBox
-          initial={{ opacity: 0, translateY: -20 }}
-          animate={{ opacity: 1, translateY: 0 }}
-          transition={{ duration: 1.8, delay: 0.5 }}
+    <ConsoleWindow
+      icon={<FontAwesomeIcon icon={faGear} />}
+      title="System Settings"
+      hints={[{ button: "A", label: "OK" }]}
+      sidebar={settingsSections.map((s) => (
+        <NavItem
+          key={s.id}
+          type="button"
+          $active={s.id === activeId}
+          aria-current={s.id === activeId ? "page" : undefined}
+          onClick={() => setActiveId(s.id)}
         >
-          <SettingTitle>
-            <div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="white"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </div>
-            <h1>System Settings</h1>
-            <SystemInfoMenu />
-          </SettingTitle>
-          <Profile>
-            <TabsContainer>
-              <Tabs
-                onClick={() => {
-                  setOpenThemes(true);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenNotifs(false);
-                  setOpenTV(false);
-                  setOpenSleep(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-              >
-                <TabTextBorder>Themes</TabTextBorder>
-              </Tabs>
-              <Tabs
-                onClick={() => {
-                  setOpenAmiibo(true);
-                  setOpenThemes(false);
-                  setOpenBluetooth(false);
-                  setOpenNotifs(false);
-                  setOpenTV(false);
-                  setOpenSleep(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>amiibo</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#047cc2", "#8bdefc", "#0472b1"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenBluetooth(true);
-                  setOpenAmiibo(false);
-                  setOpenThemes(false);
-                  setOpenNotifs(false);
-                  setOpenTV(false);
-                  setOpenSleep(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>Bluetooth® Audio</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenNotifs(true);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenThemes(false);
-                  setOpenTV(false);
-                  setOpenSleep(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>Notifications</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenTV(true);
-                  setOpenNotifs(false);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenThemes(false);
-                  setOpenSleep(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>TV Settings</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenSleep(true);
-                  setOpenTV(false);
-                  setOpenNotifs(false);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenThemes(false);
-                  setOpenLock(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>Sleep Mode</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenLock(true);
-                  setOpenSleep(false);
-                  setOpenTV(false);
-                  setOpenNotifs(false);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenThemes(false);
-                  setOpenSystem(false);
-                }}
-              >
-                <TabTextBorder>Screen Lock</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-                onClick={() => {
-                  setOpenSystem(true);
-                  setOpenLock(false);
-                  setOpenSleep(false);
-                  setOpenTV(false);
-                  setOpenNotifs(false);
-                  setOpenAmiibo(false);
-                  setOpenBluetooth(false);
-                  setOpenThemes(false);
-                }}
-              >
-                <TabTextBorder>System</TabTextBorder>
-              </Tabs>
-              <Tabs
-                whileHover={{
-                  borderColor: ["#078fde", "#8bdefc", "#078fde"],
-                  transition: {
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  },
-                }}
-              >
-                <Linkstyle to="/menu">
-                  <TabTextBorder>Back to Main Menu</TabTextBorder>
-                </Linkstyle>
-              </Tabs>
-            </TabsContainer>
-            <Container>
-              {openThemes && <Themes />}
-              {openAmiibo && <Amiibo />}
-              {openBluetooth && <Bluetooth />}
-              {openNotifs && <Notifications />}
-              {openTV && <TVSettings />}
-              {openSleep && <SleepMode />}
-              {openLock && <ScreenLock />}
-              {openSystem && <System />}
-            </Container>
-          </Profile>
-        </SettingBox>
-      </Showcase>
-    </div>
+          {s.title}
+        </NavItem>
+      ))}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeId}
+          initial={{ opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -12 }}
+          transition={{ duration: 0.18 }}
+        >
+          {section.rows.map((row, i) => (
+            <SettingRow
+              key={i}
+              row={row}
+              value={getValue(row)}
+              onChange={(value) => setValue(row, value)}
+              onMessage={showToast}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+      {toast}
+    </ConsoleWindow>
   );
 };
 
-const Showcase = styled(motion.div)`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: "Poppins", sans-serif;
-  overflow: hidden;
-`;
+const SettingRow = ({ row, value, onChange, onMessage }) => {
+  const system = useSystem();
 
-const SettingBox = styled(motion.div)`
-  width: 90vw;
-  height: 90vh;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-  border-radius: 40px;
-  position: absolute;
-  top: 5%;
-  overflow: hidden;
-`;
+  switch (row.type) {
+    case "theme":
+      return (
+        <ThemeGrid>
+          {[
+            { id: "white", name: "Basic White" },
+            { id: "black", name: "Basic Black" },
+          ].map((theme) => (
+            <ThemeOption
+              key={theme.id}
+              type="button"
+              aria-pressed={system.theme === theme.id}
+              onClick={() => system.update("theme", theme.id)}
+            >
+              <Swatch $theme={theme.id}>
+                <span />
+                <span />
+                <span />
+              </Swatch>
+              <span>{theme.name}</span>
+              {system.theme === theme.id && (
+                <FontAwesomeIcon icon={faCircleCheck} className="check" />
+              )}
+            </ThemeOption>
+          ))}
+        </ThemeGrid>
+      );
 
-const SettingTitle = styled.span`
-  width: 100%;
-  display: flex;
-  justify-content: start;
-  align-items: flex-end;
-  gap: 15px;
-  padding-left: 5rem;
-  border-bottom: 1px solid white;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 1);
-  background-color: rgba(0, 0, 0, 0.75);
-  padding-top: 10px;
-  padding-bottom: 10px;
-  h1 {
-    font-weight: 400;
+    case "intro":
+      return (
+        <Intro>
+          <img src={row.image} alt="" />
+          <p>{row.text}</p>
+        </Intro>
+      );
+
+    case "bullets":
+      return (
+        <Bullets>
+          <p>{row.heading}</p>
+          <ul>
+            {row.items.map((item) => (
+              <li key={item}>
+                <FontAwesomeIcon icon={faDiamond} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Bullets>
+      );
+
+    case "info":
+      return (
+        <Group>
+          <Row as="div" $static>
+            <span>{row.label}</span>
+            <Value>{row.live === "datetime" ? <LiveDateTime /> : value}</Value>
+          </Row>
+          <Extra row={row} />
+        </Group>
+      );
+
+    default: {
+      const handleClick = () => {
+        if (row.type === "toggle") onChange(!value);
+        if (row.type === "choice") {
+          const next = (row.options.indexOf(value) + 1) % row.options.length;
+          onChange(row.options[next]);
+        }
+        if (row.type === "action" && row.message) onMessage(row.message);
+      };
+
+      return (
+        <Group>
+          <Row
+            type="button"
+            onClick={handleClick}
+            aria-pressed={row.type === "toggle" ? !!value : undefined}
+          >
+            <span>{row.label}</span>
+            {row.type === "toggle" && (
+              <ToggleWrap>
+                <Value>{value ? "On" : "Off"}</Value>
+                <Toggle on={!!value} />
+              </ToggleWrap>
+            )}
+            {row.type === "choice" && <Value>{value}</Value>}
+          </Row>
+          <Extra row={row} />
+        </Group>
+      );
+    }
+  }
+};
+
+const Extra = ({ row }) =>
+  row.description || row.note ? (
+    <Description>
+      {row.description && <p>{row.description}</p>}
+      {row.note && (
+        <p>
+          <FontAwesomeIcon icon={faDiamond} /> {row.note}
+        </p>
+      )}
+    </Description>
+  ) : null;
+
+const LiveDateTime = () => {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 10000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <>
+      {now.toLocaleDateString("en-US")}{" "}
+      {now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+    </>
+  );
+};
+
+const Group = styled.div`
+  border-bottom: 1px solid var(--line);
+  &:first-child {
+    border-top: 1px solid var(--line);
   }
 `;
 
-const Profile = styled.div`
-  width: 100%;
-  height: 100%;
+const Row = styled.button`
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 68px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+  text-align: left;
+  cursor: ${({ $static }) => ($static ? "default" : "pointer")};
+  outline: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+
+  ${({ $static }) =>
+    !$static &&
+    `
+    &:hover,
+    &:focus-visible {
+      background: var(--row-hover);
+      box-shadow: inset 0 0 0 3px var(--glow-b);
+    }
+  `}
 `;
 
-const TabsContainer = styled.div`
-  width: 25%;
+const Value = styled.span`
+  flex-shrink: 0;
+  color: var(--accent);
+  font-weight: 600;
+`;
+
+const ToggleWrap = styled.span`
   display: flex;
-  padding: 0.4rem;
+  align-items: center;
+  gap: 14px;
+`;
+
+const Description = styled.div`
+  padding: 0 18px 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+
+  p + p {
+    margin-top: 8px;
+  }
+  svg {
+    font-size: 0.7em;
+    margin-right: 4px;
+  }
+`;
+
+const ThemeGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+`;
+
+const ThemeOption = styled.button`
+  position: relative;
+  display: flex;
   flex-direction: column;
-  justify-content: start;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.75);
-  box-shadow: 10px 15px 25px rgba(0, 0, 0, 0.5);
-  overflow: auto;
+  gap: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--row-hover);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 3px var(--glow-b);
+  }
+  &[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  .check {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-size: 1.6rem;
+    color: var(--accent);
+    background: #fff;
+    border-radius: 50%;
+  }
 `;
 
-const Tabs = styled(motion.div)`
-  width: 90%;
-  height: 10%;
+const Swatch = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  aspect-ratio: 16 / 9;
+  padding: 10px;
+  border-radius: 10px;
+  background: ${({ $theme }) => ($theme === "white" ? "#ebebeb" : "#2d2d2d")};
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  span {
+    border-radius: 6px;
+    background: ${({ $theme }) => ($theme === "white" ? "#d0d0d0" : "#454545")};
+  }
+  span:first-child {
+    grid-row: span 2;
+  }
+`;
+
+const Intro = styled.div`
   display: flex;
+  flex-direction: column;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-  h1 {
-    width: 100%;
-    height: 100%;
-    font-weight: 300;
-    padding: 1.1rem;
-    text-align: start;
-    color: rgba(255, 255, 255, 0.7);
-    &:hover {
-      border: 3px solid lightblue;
-      padding: 1rem;
-      color: turquoise;
-      cursor: pointer;
-    }
+  gap: 16px;
+  padding: 10px 0 28px;
+  text-align: center;
+
+  img {
+    width: min(260px, 70%);
+    border-radius: 16px;
+  }
+  p {
+    color: var(--muted);
   }
 `;
 
-const TabTextBorder = styled.h1`
-  &:hover {
-    &:before {
-      content: "";
-      border-left: 3px solid turquoise;
-      margin-left: -3%;
-      margin-right: 3%;
-    }
-  }
-`;
+const Bullets = styled.div`
+  padding: 24px 18px;
 
-const Linkstyle = styled(Link)`
-  color: rgba(255, 255, 255, 0.7);
-  width: 100%;
-  ${TabTextBorder}:hover & {
-    color: turquoise;
+  p {
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
   }
-`;
-
-const Container = styled.div`
-  width: 75%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  svg {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+  }
 `;

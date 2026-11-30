@@ -1,7 +1,6 @@
 import React from "react";
 import "./globalstyle.css";
 import { motion } from "framer-motion";
-
 import { Circles } from "../components/Circles";
 import { SettingsBox } from "../components/SystemSettings/SettingsBox";
 

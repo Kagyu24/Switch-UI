@@ -1,3 +1,34 @@
+/* Theme colors for menus and panels. "Basic Black" and "Basic White" match the
+   two console themes and are switched in System Settings > Themes. */
+:root,
+:root[data-theme="black"] {
+  --panel: #2d2d2d;
+  --panel-2: #232323;
+  --panel-header: rgba(24, 24, 24, 0.96);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --line: rgba(255, 255, 255, 0.14);
+  --row-hover: rgba(255, 255, 255, 0.05);
+  --accent: #00c3e3;
+  --toggle-off: #5c5c5c;
+  --glow-a: #078fde;
+  --glow-b: #8bdefc;
+}
+
+:root[data-theme="white"] {
+  --panel: #ebebeb;
+  --panel-2: #dedede;
+  --panel-header: rgba(246, 246, 246, 0.97);
+  --text: #2d2d2d;
+  --muted: rgba(0, 0, 0, 0.55);
+  --line: rgba(0, 0, 0, 0.12);
+  --row-hover: rgba(0, 0, 0, 0.04);
+  --accent: #0a9bd6;
+  --toggle-off: #b9b9b9;
+  --glow-a: #078fde;
+  --glow-b: #5ccdf7;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -29,7 +60,25 @@ body {
   -moz-user-select: none; /* Old versions of Firefox */
   -ms-user-select: none; /* Internet Explorer/Edge */
   user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+  overflow-x: hidden;
+  overflow-x: clip; /* hidden still allows script/focus scrolling; clip does not */
+  min-height: 100%;
+  background-attachment: fixed;
+}
+
+/* Each page fills the screen; the floating background circles are clipped to it. */
+.body {
+  position: relative;
+  min-height: 100vh;
   overflow: hidden;
+  overflow: clip;
+}
+
+/* Visible focus ring for keyboard users. */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8bdefc;
+  outline-offset: 3px;
 }
 
 body a,

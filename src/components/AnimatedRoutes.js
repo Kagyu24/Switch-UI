@@ -7,6 +7,8 @@ import GamesLibrary from "../Pages/GamesLibrary";
 import SystemSettings from "../Pages/SystemSettings";
 import { ProfilePage } from "../Pages/ProfilePage";
 import { Album } from "../Pages/Album";
+import News from "../Pages/News";
+import EShop from "../Pages/EShop";
 
 export const AnimatedRoutes = () => {
   const location = useLocation();
@@ -19,6 +21,8 @@ export const AnimatedRoutes = () => {
         <Route path="/settings" element={<SystemSettings />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/album" element={<Album />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/eshop" element={<EShop />} />
       </Routes>
     </AnimatePresence>
   );

@@ -12,8 +12,8 @@ export const LibraryTitle = () => {
       <Svg
         version="1.0"
         xmlns="http://www.w3.org/2000/svg"
-        width="200pt"
-        height="200pt"
+        width="56"
+        height="56"
         viewBox="0 0 200 200"
         preserveAspectRatio="xMidYMid meet"
       >
@@ -36,21 +36,19 @@ export const LibraryTitle = () => {
 
 const Logo = styled(motion.div)`
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  gap: clamp(8px, 1.5vw, 16px);
   text-shadow: 1px 5px 10px rgba(0, 0, 0, 0.5);
-  margin-top: -5rem;
 `;
 
 const Svg = styled.svg`
-  scale: 0.3;
-  margin-left: -5rem;
-  margin-right: -5rem;
+  width: clamp(36px, 4vw, 56px);
+  height: auto;
+  filter: drop-shadow(1px 5px 10px rgba(0, 0, 0, 0.4));
 `;
 
 const Nintendo = styled.h1`
-  font-size: 4rem;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
   font-weight: 800;
 `;

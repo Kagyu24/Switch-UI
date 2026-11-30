@@ -19,26 +19,23 @@ const Logo = styled(motion.div)`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  position: absolute;
-  top: -3%;
-  left: 33%;
-  text-shadow: 1px 5px 10px rgba(0, 0, 0, 0.5);
   line-height: 1;
-  scale: 0.6;
+  text-shadow: 1px 5px 10px rgba(0, 0, 0, 0.5);
 `;
 
 const Nintendo = styled.h1`
-  font-size: 5rem;
+  font-size: clamp(1.4rem, 3vw, 3rem);
   text-transform: uppercase;
-  letter-spacing: 1.5rem;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
   font-weight: 800;
 `;
 
 const Switch = styled.h2`
-  font-size: 8rem;
+  font-size: clamp(2.4rem, 5vw, 5rem);
   text-transform: uppercase;
-  letter-spacing: 1.2rem;
+  letter-spacing: 0.15em;
+  margin-right: -0.15em;
   font-weight: 800;
 `;

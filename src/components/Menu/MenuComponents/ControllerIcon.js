@@ -10,8 +10,7 @@ export const ControllerIcon = () => {
       transition={{ duration: 1.5, delay: 0.5 }}
     >
       <svg
-        width="200"
-        height="200"
+        viewBox="0 0 200 200"
         preserveAspectRatio="xMidYMid meet"
         version="1.0"
       >
@@ -84,16 +83,15 @@ export const ControllerIcon = () => {
 };
 
 const Controller = styled(motion.div)`
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  z-index: 2;
   position: absolute;
+  top: clamp(8px, 2.5vh, 24px);
   left: 5%;
-  top: -5%;
-  font-size: 1.2rem;
-  font-weight: 600;
-  gap: 10px;
-  scale: 0.35;
+  z-index: 3;
+  width: clamp(48px, 5vw, 72px);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 `;
