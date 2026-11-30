@@ -57,7 +57,7 @@ Then open http://localhost:3000.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the development server with live reloading |
-| `npm run build` | Builds the site for production into `build/` |
+| `npm run build` | Builds the site for production into `dist/` |
 | `npm run preview` | Serves the production build locally to check it |
 
 ## Project structure
@@ -88,7 +88,7 @@ Everything you see comes from the files in `src/data/`, so content changes never
 
 ## Deploying
 
-The site is set up for [Netlify](https://www.netlify.com/): build command `npm run build`, publish directory `build`. `public/_redirects` sends every address to the app so links like `/settings` work when opened directly, and `.nvmrc` picks the Node version.
+The site deploys on [Netlify](https://www.netlify.com/). All the settings live in `netlify.toml` (build command, the `dist` publish folder, the Node version, and a rule that sends every address to the app so links like `/settings` work when opened directly), so the Netlify dashboard doesn't need any setup.
 
 ## Sources
 

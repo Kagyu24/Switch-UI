@@ -2,7 +2,7 @@
 /node_modules
 
 # Production build (Netlify builds it)
-/build
+/dist
 
 # Local-only files
 .env*.local

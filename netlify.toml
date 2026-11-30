@@ -1,0 +1,16 @@
+# Netlify reads this file on every deploy, and it overrides the settings in
+# the Netlify dashboard, so every site connected to this repo builds the same.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Send every address to the app, so links like /settings work when opened
+# directly instead of showing Netlify's "page not found".
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
